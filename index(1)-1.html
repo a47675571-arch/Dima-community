@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b20">
+<title>Kwort Chat × Absolute News — TG Community</title>
+<style>
+:root{--bg:#090711;--panel:#151022;--panel2:#1d1530;--line:#39245a;--text:#f4efff;--muted:#b7a9ce;--purple:#a855f7;--pink:#e879f9;--cyan:#67e8f9;--green:#4ade80;--red:#fb7185;--gold:#fbbf24;--shadow:0 12px 35px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#35145a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+aside{background:#0d0a17;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:8px 7px 20px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#7c3aed,#e879f9);display:grid;place-items:center;font-size:24px;box-shadow:0 0 25px #a855f766}.brand strong{display:block;font-size:15px}.brand small{color:var(--muted)}
+.profile{padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#211333,#120d1e);margin-bottom:18px}.profile b{display:block}.profile small{color:var(--muted)}
+.navlabel{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#8f7ca9;padding:12px 10px 6px}
+nav button{width:100%;border:0;background:transparent;color:#cfc2e2;text-align:left;padding:10px 12px;border-radius:11px;margin:2px 0;display:flex;gap:11px;align-items:center}
+nav button:hover,nav button.active{background:linear-gradient(90deg,#6d28d9aa,#9333ea22);color:white;box-shadow:inset 3px 0 #c084fc}
+nav .ico{width:21px;text-align:center;font-size:17px}
+.asidefoot{border-top:1px solid var(--line);margin-top:20px;padding:14px 8px;color:#8e7da5;font-size:12px}
+main{min-width:0;padding:24px clamp(14px,3vw,38px) 50px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.topbar h1{font-size:22px;margin:0}.topbar p{margin:3px 0;color:var(--muted);font-size:13px}.topactions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#211632;color:var(--text);font-weight:600}.btn:hover{border-color:var(--pink);filter:brightness(1.12)}.btn.primary{background:linear-gradient(110deg,#7c3aed,#c026d3);border:0}.btn.good{background:#123426;border-color:#246b4c}.btn.danger{background:#3a1725;border-color:#713044}.btn.small{padding:5px 9px;font-size:12px}
+.hero{border:1px solid #613b91;border-radius:22px;padding:clamp(22px,4vw,42px);background:linear-gradient(110deg,#1d1034dd,#100b20dd),radial-gradient(circle at 90% 30%,#9333ea,transparent 45%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"♛";position:absolute;right:5%;top:-35px;font-size:180px;color:#c084fc18;pointer-events:none}
+.hero h2{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:0 0 10px}.gradient{background:linear-gradient(90deg,#fff,#d8b4fe,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#d4c5e7;margin:0 0 18px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:12px;color:#e9d5ff;background:#6b21a833;border:1px solid #8546b5;padding:5px 10px;border-radius:99px}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}.stat,.card{background:linear-gradient(145deg,#191228,#110d1b);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat .num{font-size:27px;font-weight:800}.stat small,.muted{color:var(--muted)}.stat .symbol{float:right;font-size:23px}
+.cols{grid-template-columns:1.25fr 1fr}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3{margin:0 0 13px;font-size:17px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cardhead h3{margin:0}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick button{text-align:left;padding:13px;border-radius:13px;border:1px solid var(--line);background:#201632;color:var(--text)}.quick button span{display:block;color:var(--muted);font-size:12px}
+.newsitem{padding:10px 0;border-bottom:1px solid #30213e}.newsitem:last-child{border:0}.newsitem small{color:#b99bd8}.newsitem b{display:block}
+.page{display:none}.page.active{display:block}.page-title{margin:0 0 5px;font-size:26px}.page-desc{margin:0 0 20px;color:var(--muted)}
+form{display:grid;gap:12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#d9c9ed}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #49345f;background:#0d0a15;color:var(--text);outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f722}
+.notice{border:1px solid #73532c;background:#332511;color:#ffe7b0;border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}.info{border-color:#3c4773;background:#171d37;color:#dbeafe}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #30223e;font-size:13px}th{color:#cdb5e9;background:#211632;font-weight:700}tr:last-child td{border:0}td{color:#e8def5}.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#42205f;color:#e9d5ff;font-size:11px}.tag.green{background:#123c2a;color:#86efac}.tag.yellow{background:#493719;color:#fde68a}.tag.red{background:#4b1d2b;color:#fda4af}
+.list{display:grid;gap:9px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#171123}.listrow small{display:block;color:var(--muted)}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #57416e;border-radius:13px}
+.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.role{padding:13px;border:1px solid var(--line);border-radius:13px;background:#171123}.role b{display:block}.role p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.footer{text-align:center;color:#817292;font-size:12px;padding:30px 0 0}
+.toast{position:fixed;bottom:20px;right:20px;background:#241633;border:1px solid #8b5bb1;border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);display:none;z-index:10}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:10px}.profile{display:none}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;width:auto;padding:9px 11px}.navlabel,.asidefoot{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){main{padding:17px 12px 35px}.topbar{align-items:flex-start;flex-direction:column}.cols,.cols3{grid-template-columns:1fr}.formgrid,.rolegrid{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.hero{padding:23px}.hero:after{font-size:120px;right:-5%}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">♛</div><div><strong>Kwort Chat</strong><small>Absolute News · TG Community</small></div></div>
+ <div class="profile"><b>Панель сообщества</b><small>Демо-режим · данные этого браузера</small></div>
+ <div class="navlabel">Основное</div>
+ <nav id="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+  <button data-page="clubs"><span class="ico">♣</span>ТГК и клубы</button>
+  <button data-page="members"><span class="ico">♙</span>Участники</button>
+  <button data-page="forms"><span class="ico">▤</span>Анкеты и набор</button>
+  <button data-page="appeals"><span class="ico">⚖</span>Апелляции</button>
+  <button data-page="complaints"><span class="ico">⚑</span>Жалобы</button>
+  <button data-page="rules"><span class="ico">☷</span>Правила и наказания</button>
+  <button data-page="tables"><span class="ico">▦</span>Таблицы и рейтинги</button>
+  <div class="navlabel">Информация</div>
+  <button data-page="news"><span class="ico">◈</span>Новости</button>
+  <button data-page="roles"><span class="ico">♜</span>Ранги и обязанности</button>
+  <button data-page="faq"><span class="ico">?</span>База знаний / FAQ</button>
+  <button data-page="support"><span class="ico">✉</span>Поддержка</button>
+  <div class="navlabel">Управление</div>
+  <button data-page="manage"><span class="ico">⚙</span>Управление и журнал</button>
+ </nav>
+ <div class="asidefoot">Kwort Chat × Absolute News<br>Версия 1.0 · GitHub Pages</div>
+</aside>
+<main>
+ <div class="topbar"><div><h1 id="pageHeading">Главная</h1><p>Единое пространство сообщества, ТГК и клубов</p></div><div class="topactions"><button class="btn" onclick="exportData()">⇩ Экспорт данных</button><button class="btn" onclick="document.getElementById('importFile').click()">⇧ Импорт</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></div>
+
+ <section class="page active" id="home">
+  <div class="hero"><h2><span class="gradient">TGЧ Kwort chat</span><br>ТГК Absolute news</h2><p>Общение · Развитие · Возможности</p><div class="pills"><span class="pill">Участники</span><span class="pill">Команда персонала</span><span class="pill">Клубы</span><span class="pill">Новости и события</span></div></div>
+  <div class="grid stats">
+   <div class="stat"><span class="symbol">♙</span><small>Участники в списке</small><div class="num" id="statMembers">0</div></div>
+   <div class="stat"><span class="symbol">♣</span><small>Клубы</small><div class="num" id="statClubs">3</div></div>
+   <div class="stat"><span class="symbol">▤</span><small>Заявки и обращения</small><div class="num" id="statRequests">0</div></div>
+   <div class="stat"><span class="symbol">⚖</span><small>Апелляции</small><div class="num" id="statAppeals">0</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="card"><div class="cardhead"><h3>✦ Последние новости</h3><button class="btn small" onclick="showPage('news')">Все новости</button></div><div id="homeNews"></div></div>
+   <div class="card"><h3>Быстрый доступ</h3><div class="quick">
+    <button onclick="showPage('forms')">▤ Подать анкету<span>ВЕТ / вице / Мл / Ст / Мод / Админ</span></button>
+    <button onclick="showPage('appeals')">⚖ Подать апелляцию<span>На наказание или решение</span></button>
+    <button onclick="showPage('clubs')">♣ Посмотреть клубы<span>Описание и заявки на вступление</span></button>
+    <button onclick="showPage('support')">✉ Обратиться в поддержку<span>Вопросы и предложения</span></button>
+   </div></div>
+  </div>
+  <div class="grid cols" style="margin-top:15px"><div class="card"><h3>Как пользоваться сайтом</h3><div class="list"><div class="listrow"><div><b>1. Выбери нужный раздел</b><small>Анкеты, клубы, апелляции или помощь</small></div><span class="tag">Старт</span></div><div class="listrow"><div><b>2. Заполни форму</b><small>Пиши достоверные данные и подробности</small></div><span class="tag">Заявка</span></div><div class="listrow"><div><b>3. Сохрани номер обращения</b><small>В демоверсии запись остаётся в этом браузере</small></div><span class="tag green">Готово</span></div></div></div><div class="card"><h3>Важное уведомление</h3><div class="notice">Это демонстрационная версия для GitHub Pages. Записи хранятся локально в браузере и не отправляются администрации автоматически.</div><p class="muted">Для общей работы команды подключи базу данных и авторизацию. Не размещай пароли, токены Telegram и секретные ключи в HTML.</p></div></div>
+ </section>
+
+ <section class="page" id="clubs"><h2 class="page-title">ТГК и клубы</h2><p class="page-desc">Информация о сообществах и форма вступления.</p><div class="grid cols3" id="clubCards"></div><div class="card" style="margin-top:15px"><h3>Заявка на вступление в клуб</h3><form id="clubForm" class="formgrid"><div class="field"><label>Имя / ник</label><input name="name" required maxlength="50"></div><div class="field"><label>Выбери клуб</label><select name="club" required><option value="">Выбрать...</option><option>Kwort Club</option><option>Absolute News</option><option>Gaming Club</option></select></div><div class="field full"><label>Почему хочешь вступить?</label><textarea name="reason" required maxlength="700"></textarea></div><div class="field full"><button class="btn primary">Отправить заявку</button></div></form></div></section>
+
+ <section class="page" id="members"><h2 class="page-title">Участники</h2><p class="page-desc">Локальный список участников. Добавленные записи видны только в этом браузере.</p><div class="card"><form id="memberForm" class="formgrid"><div class="field"><label>Ник участника</label><input name="name" required maxlength="50"></div><div class="field"><label>Роль</label><select name="role"><option>Участник</option><option>Мл/Ст</option><option>ВЕТ</option><option>Вице-ВЕТ</option><option>Модератор</option><option>Администратор</option></select></div><div class="field full"><button class="btn primary">Добавить в локальный список</button></div></form><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Ник</th><th>Роль</th><th>Дата добавления</th><th>Действие</th></tr></thead><tbody id="membersRows"></tbody></table></div></div></section>
+
+ <section class="page" id="forms"><h2 class="page-title">Анкеты и набор персонала</h2><p class="page-desc">Анкета участника, кандидата в персонал и заявка на повышение.</p><div class="notice info">Выбирай только ту должность, на которую открыт набор. Решение принимает руководство сообщества.</div><div class="card"><form id="applicationForm" class="formgrid"><div class="field"><label>Тип анкеты</label><select name="type" required><option>Вступление в ТГЧ</option><option>ВЕТ</option><option>Вице-ВЕТ</option><option>Младший состав (Мл)</option><option>Старший состав (Ст)</option><option>Модератор</option><option>Администратор</option><option>Повышение / перевод</option></select></div><div class="field"><label>Твой ник</label><input name="name" required maxlength="50"></div><div class="field"><label>Возраст (по желанию)</label><input name="age" inputmode="numeric" maxlength="3" placeholder="Необязательно"></div><div class="field"><label>Опыт / предыдущая роль</label><input name="experience" maxlength="120"></div><div class="field full"><label>Почему хочешь получить эту роль?</label><textarea name="motivation" required maxlength="1000"></textarea></div><div class="field full"><label>Чем будешь полезен сообществу?</label><textarea name="skills" required maxlength="1000"></textarea></div><div class="field full"><label><input type="checkbox" required style="width:auto"> Подтверждаю, что ознакомился с правилами и указал правдивые сведения.</label></div><div class="field full"><button class="btn primary">Отправить анкету</button></div></form></div><div class="card" style="margin-top:15px"><h3>Этапы рассмотрения</h3><div class="list"><div class="listrow"><b>1. Получение анкеты</b><span class="tag">Новая</span></div><div class="listrow"><b>2. Проверка руководством</b><span class="tag yellow">На рассмотрении</span></div><div class="listrow"><b>3. Решение и обратная связь</b><span class="tag green">Ответ</span></div></div></div></section>
+
+ <section class="page" id="appeals"><h2 class="page-title">Апелляции</h2><p class="page-desc">Обжалование наказания, отказа в анкете, решения персонала или ограничения доступа.</p><div class="card"><form id="appealForm" class="formgrid"><div class="field"><label>Ник</label><input name="name" required maxlength="50"></div><div class="field"><label>Тип апелляции</label><select name="type"><option>Мут</option><option>Варн</option><option>Бан</option><option>Отклонённая анкета</option><option>Решение модератора</option><option>Решение администратора</option><option>Другое</option></select></div><div class="field"><label>Дата решения (если известна)</label><input name="date" type="date"></div><div class="field"><label>Кто вынес решение (если известно)</label><input name="staff" maxlength="50"></div><div class="field full"><label>Причина апелляции</label><textarea name="reason" required maxlength="1200"></textarea></div><div class="field full"><label>Что просишь пересмотреть?</label><textarea name="request" required maxlength="700"></textarea></div><div class="field full"><button class="btn primary">Подать апелляцию</button></div></form></div></section>
+
+ <section class="page" id="complaints"><h2 class="page-title">Жалобы и обращения</h2><p class="page-desc">Сообщи о проблеме в чате, клубе или работе персонала.</p><div class="card"><form id="complaintForm" class="formgrid"><div class="field"><label>Твой ник</label><input name="name" required maxlength="50"></div><div class="field"><label>Тема</label><select name="type"><option>Нарушение правил</option><option>Поведение участника</option><option>Работа персонала</option><option>Проблема в клубе</option><option>Техническая ошибка</option><option>Предложение</option></select></div><div class="field full"><label>Описание ситуации</label><textarea name="details" required maxlength="1500"></textarea></div><div class="field full"><label>Ссылка на материалы (необязательно)</label><input name="proof" type="url" placeholder="https://..."></div><div class="field full"><button class="btn primary">Отправить обращение</button></div></form></div></section>
+
+ <section class="page" id="rules"><h2 class="page-title">Правила и наказания</h2><p class="page-desc">Примерная сетка для единообразной модерации. Руководство может утвердить собственные сроки.</p><div class="card"><h3>Правила сообщества</h3><ol><li>Уважай участников и персонал.</li><li>Запрещены оскорбления, травля и провокации.</li><li>Запрещён флуд и спам сообщениями.</li><li>Не публикуй рекламу без разрешения.</li><li>Не распространяй личные данные других людей.</li><li>Не выдавай себя за администрацию.</li><li>Не обходи ограничения и наказания.</li><li>Не публикуй запрещённый или опасный контент.</li><li>Соблюдай тематику каналов и клубов.</li><li>Выполняй обоснованные требования модерации.</li></ol></div><div class="card" style="margin-top:15px"><h3>Примерная таблица мер</h3><div class="tablewrap"><table><thead><tr><th>Нарушение</th><th>Первая мера</th><th>Повтор</th><th>Серьёзное / систематическое</th></tr></thead><tbody>
+<tr><td>Флуд / спам</td><td>Мут 10 минут</td><td>Мут 30 минут</td><td>Мут до 24 часов</td></tr><tr><td>Оффтоп после просьбы остановиться</td><td>Предупреждение</td><td>Мут 15 минут</td><td>Мут до 2 часов</td></tr><tr><td>Оскорбления</td><td>Предупреждение</td><td>Мут 1 час</td><td>Мут / бан по решению администрации</td></tr><tr><td>Реклама без разрешения</td><td>Удаление и предупреждение</td><td>Мут 1 час</td><td>Бан по решению администрации</td></tr><tr><td>Выдача себя за персонал</td><td>Предупреждение</td><td>Мут 1 час</td><td>Бан по решению администрации</td></tr><tr><td>Угрозы, травля, публикация личных данных</td><td>Передача старшей администрации</td><td>—</td><td>Срочные меры по ситуации</td></tr></tbody></table></div><p class="muted">Сроки — шаблон, а не автоматическое наказание. Учитывай контекст, историю нарушений и возможность обжалования.</p></div></section>
+
+ <section class="page" id="tables"><h2 class="page-title">Таблицы и рейтинги</h2><p class="page-desc">Шаблоны учёта активности и работы команды.</p><div class="grid cols"><div class="card"><h3>Активность персонала</h3><div class="tablewrap"><table><thead><tr><th>Роль</th><th>Что учитывать</th></tr></thead><tbody><tr><td>Мл/Ст</td><td>Помощь участникам, активность</td></tr><tr><td>ВЕТ / Вице-ВЕТ</td><td>Координация, отчёты, помощь клубам</td></tr><tr><td>Модератор</td><td>Корректность решений, разбор жалоб</td></tr><tr><td>Администратор</td><td>Организация, контроль процессов</td></tr></tbody></table></div></div><div class="card"><h3>Критерии оценки</h3><ul><li>Регулярность и качество работы.</li><li>Вежливость и беспристрастность.</li><li>Соблюдение правил и регламентов.</li><li>Своевременные отчёты.</li><li>Умение работать в команде.</li></ul></div></div></section>
+
+ <section class="page" id="news"><h2 class="page-title">Новости Absolute News</h2><p class="page-desc">Объявления и обновления сообщества.</p><div class="card"><div id="newsList"></div></div><div class="card" style="margin-top:15px"><h3>Добавить новость (локально)</h3><form id="newsForm"><div class="field"><label>Заголовок</label><input name="title" required maxlength="100"></div><div class="field"><label>Текст</label><textarea name="body" required maxlength="1000"></textarea></div><button class="btn primary">Опубликовать в этом браузере</button></form></div></section>
+
+ <section class="page" id="roles"><h2 class="page-title">Ранги и обязанности</h2><p class="page-desc">Примерная структура команды. Названия и полномочия утверждает владелец проекта.</p><div class="rolegrid"><div class="role"><b>👑 Владелец</b><p>Стратегия, окончательные решения, безопасность проекта и назначение руководства.</p></div><div class="role"><b>🛡 Администратор</b><p>Организация работы, контроль модерации, разбор сложных обращений.</p></div><div class="role"><b>⚔ Модератор</b><p>Следит за соблюдением правил, рассматривает нарушения и фиксирует решения.</p></div><div class="role"><b>💠 ВЕТ</b><p>Координирует направление / клуб, помогает команде и готовит отчёты.</p></div><div class="role"><b>🔹 Вице-ВЕТ</b><p>Помогает ВЕТ, замещает его по согласованным задачам.</p></div><div class="role"><b>⭐ Старший состав (Ст)</b><p>Поддерживает порядок, помогает младшему составу и участникам.</p></div><div class="role"><b>🔸 Младший состав (Мл)</b><p>Помогает новичкам, отвечает на простые вопросы и передаёт сложные случаи.</p></div><div class="role"><b>♙ Участник</b><p>Соблюдает правила, участвует в жизни сообщества и может подавать заявки.</p></div></div></section>
+
+ <section class="page" id="faq"><h2 class="page-title">База знаний / FAQ</h2><p class="page-desc">Ответы на частые вопросы.</p><div class="card"><h3>Как вступить в ТГЧ?</h3><p>Открой раздел «Анкеты и набор», выбери вступление и заполни форму.</p><h3>Как подать заявку на должность?</h3><p>В разделе анкет выбери нужную роль и подробно опиши опыт и мотивацию.</p><h3>Как обжаловать мут, варн или бан?</h3><p>Открой «Апелляции», укажи тип решения и объясни, почему просишь пересмотр.</p><h3>Как вступить в клуб?</h3><p>Открой «ТГК и клубы», выбери клуб и отправь заявку.</p><h3>Кто рассматривает обращения?</h3><p>Назначенные ответственные модераторы и администрация. Не отправляй повторные обращения без необходимости.</p><h3>Почему заявка не видна на другом устройстве?</h3><p>Потому что эта версия хранит данные только в браузере текущего устройства. Для общей базы нужен сервер.</p></div></section>
+
+ <section class="page" id="support"><h2 class="page-title">Поддержка</h2><p class="page-desc">Вопросы по сайту, предложения по улучшению и технические проблемы.</p><div class="card"><form id="supportForm"><div class="field"><label>Твой ник</label><input name="name" required maxlength="50"></div><div class="field"><label>Категория</label><select name="category"><option>Вопрос по сообществу</option><option>Техническая проблема</option><option>Предложение</option><option>Другое</option></select></div><div class="field"><label>Сообщение</label><textarea name="message" required maxlength="1200"></textarea></div><button class="btn primary">Создать обращение</button></form></div></section>
+
+ <section class="page" id="manage"><h2 class="page-title">Управление и журнал</h2><p class="page-desc">Просмотр локальных обращений, экспорт и очистка демоданных.</p><div class="notice">ВНИМАНИЕ: этот раздел не защищён паролем. Любой посетитель страницы может открыть его и изменить локальные данные. Не используй его как настоящую админ-панель.</div><div class="card"><div class="cardhead"><h3>Журнал обращений</h3><button class="btn small danger" onclick="clearData()">Очистить локальные данные</button></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Тип</th><th>Отправитель</th><th>Дата</th><th>Статус</th></tr></thead><tbody id="requestsRows"></tbody></table></div></div><div class="card" style="margin-top:15px"><h3>Что нужно для запуска полноценной системы</h3><ul><li>Supabase Auth — регистрация и вход пользователей.</li><li>Supabase Database — общие заявки, участники, клубы и новости.</li><li>Правила доступа RLS — серверная проверка ролей.</li><li>Edge Functions / сервер — безопасные административные действия.</li><li>Telegram Bot API — только через защищённый сервер, токен нельзя помещать в HTML.</li></ul></div></section>
+
+ <div class="footer">© Kwort Chat × Absolute News · TG Community · Демоверсия для GitHub Pages</div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='kwort_absolute_news_v1';
+const initial={members:[],requests:[],news:[
+ {title:'Добро пожаловать в Kwort Chat',body:'Открыта единая площадка сообщества, ТГК и клубов.',date:new Date().toLocaleDateString('ru-RU')},
+ {title:'Открыт раздел анкет',body:'Теперь можно отправить заявку на вступление и должности персонала.',date:new Date().toLocaleDateString('ru-RU')},
+ {title:'Апелляции и поддержка',body:'Используй специальные формы для обращений и вопросов.',date:new Date().toLocaleDateString('ru-RU')}
+]};
+let data=load();
+function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2800)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const b=document.querySelector(`nav button[data-page="${id}"]`);document.getElementById('pageHeading').textContent=b?b.textContent.trim():'Главная';window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function addRequest(type,obj){const id='KW-'+Date.now().toString().slice(-8);data.requests.unshift({id,type,...obj,date:new Date().toLocaleString('ru-RU'),status:'Новая'});save();toast('Обращение '+id+' сохранено в этом браузере');}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function bindForm(id,type){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;addRequest(type,formData(f));f.reset()})}
+bindForm('applicationForm','Анкета');bindForm('appealForm','Апелляция');bindForm('complaintForm','Жалоба');bindForm('supportForm','Поддержка');bindForm('clubForm','Заявка в клуб');
+document.getElementById('memberForm').addEventListener('submit',e=>{e.preventDefault();data.members.push({...formData(e.currentTarget),date:new Date().toLocaleDateString('ru-RU')});e.currentTarget.reset();save();toast('Участник добавлен')});
+document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault();data.news.unshift({...formData(e.currentTarget),date:new Date().toLocaleDateString('ru-RU')});e.currentTarget.reset();save();toast('Новость добавлена локально')});
+function removeMember(i){if(confirm('Удалить участника из локального списка?')){data.members.splice(i,1);save()}}
+function refresh(){
+ document.getElementById('statMembers').textContent=data.members.length;
+ document.getElementById('statClubs').textContent=3;
+ document.getElementById('statRequests').textContent=data.requests.length;
+ document.getElementById('statAppeals').textContent=data.requests.filter(x=>x.type==='Апелляция').length;
+ document.getElementById('membersRows').innerHTML=data.members.length?data.members.map((m,i)=>`<tr><td>${esc(m.name)}</td><td>${esc(m.role)}</td><td>${esc(m.date)}</td><td><button class="btn small danger" onclick="removeMember(${i})">Удалить</button></td></tr>`).join(''):'<tr><td colspan="4">Пока нет записей</td></tr>';
+ document.getElementById('requestsRows').innerHTML=data.requests.length?data.requests.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.type)}</td><td>${esc(r.name||'—')}</td><td>${esc(r.date)}</td><td><span class="tag yellow">${esc(r.status)}</span></td></tr>`).join(''):'<tr><td colspan="5">Обращений пока нет</td></tr>';
+ const news=data.news.map(n=>`<div class="newsitem"><small>${esc(n.date)}</small><b>${esc(n.title)}</b><span>${esc(n.body)}</span></div>`).join('');
+ document.getElementById('newsList').innerHTML=news||'<div class="empty">Новостей пока нет</div>';
+ document.getElementById('homeNews').innerHTML=data.news.slice(0,3).map(n=>`<div class="newsitem"><small>${esc(n.date)}</small><b>${esc(n.title)}</b><span>${esc(n.body)}</span></div>`).join('');
+}
+document.getElementById('clubCards').innerHTML=[
+ ['Kwort Club','Главный клуб сообщества для общения, активностей и совместных проектов.','♛'],
+ ['Absolute News','Новости, объявления, обновления и важные события ТГК.','◈'],
+ ['Gaming Club','Игры, турниры, команды и поиск игроков.','🎮']
+].map(c=>`<div class="card"><div style="font-size:30px">${c[2]}</div><h3>${c[0]}</h3><p class="muted">${c[1]}</p><button class="btn primary" onclick="document.getElementById('clubForm').scrollIntoView({behavior:'smooth'})">Подать заявку</button></div>`).join('');
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kwort-community-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена')}
+function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const v=JSON.parse(reader.result);if(!v||!Array.isArray(v.members)||!Array.isArray(v.requests)||!Array.isArray(v.news))throw Error();data=v;save();toast('Данные импортированы')}catch(err){alert('Не удалось импортировать файл. Проверь JSON-резервную копию.')}};reader.readAsText(file);e.target.value=''}
+function clearData(){if(confirm('Точно удалить все локальные записи, участников и добавленные новости?')){localStorage.removeItem(KEY);data=structuredClone(initial);save();toast('Локальные данные очищены')}}
+refresh();
+</script>
+</body>
+</html>
